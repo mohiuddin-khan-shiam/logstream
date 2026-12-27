@@ -119,10 +119,12 @@ final case class AnomalyConfig(
   require(zScoreThreshold > 0.0, "zScoreThreshold must be positive")
   require(ewmaAlpha > 0.0 && ewmaAlpha <= 1.0, "ewmaAlpha must be in (0, 1]")
   require(minBaselineWindows >= 1, "minBaselineWindows must be at least 1")
+
   require(
     errorRateSpikeThreshold >= 0.0 && errorRateSpikeThreshold <= 1.0,
     "errorRateSpikeThreshold must be in [0, 1]"
   )
+
   require(latencyRatioThreshold >= 1.0, "latencyRatioThreshold must be >= 1.0")
   require(minRequestsPerWindow >= 1, "minRequestsPerWindow must be at least 1")
 }

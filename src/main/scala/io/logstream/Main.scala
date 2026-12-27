@@ -129,22 +129,28 @@ object Main {
             Left(s"Unsupported log format: $other")
         }
       case "--window-sec" =>
-        value.toLongOption.toRight(s"Invalid integer for --window-sec: $value")
+        value.toLongOption
+          .toRight(s"Invalid integer for --window-sec: $value")
           .map(n => acc.copy(windowSec = n))
       case "--slide-sec" =>
-        value.toLongOption.toRight(s"Invalid integer for --slide-sec: $value")
+        value.toLongOption
+          .toRight(s"Invalid integer for --slide-sec: $value")
           .map(n => acc.copy(slideSec = Some(n)))
       case "--z-threshold" =>
-        value.toDoubleOption.toRight(s"Invalid number for --z-threshold: $value")
+        value.toDoubleOption
+          .toRight(s"Invalid number for --z-threshold: $value")
           .map(x => acc.copy(zThreshold = x))
       case "--ewma-alpha" =>
-        value.toDoubleOption.toRight(s"Invalid number for --ewma-alpha: $value")
+        value.toDoubleOption
+          .toRight(s"Invalid number for --ewma-alpha: $value")
           .map(x => acc.copy(ewmaAlpha = x))
       case "--min-baseline" =>
-        value.toIntOption.toRight(s"Invalid integer for --min-baseline: $value")
+        value.toIntOption
+          .toRight(s"Invalid integer for --min-baseline: $value")
           .map(n => acc.copy(minBaseline = n))
       case "--error-threshold" =>
-        value.toDoubleOption.toRight(s"Invalid number for --error-threshold: $value")
+        value.toDoubleOption
+          .toRight(s"Invalid number for --error-threshold: $value")
           .map(x => acc.copy(errorThreshold = x))
       case other =>
         Left(s"Unsupported option: $other")

@@ -9,6 +9,7 @@ import scala.util.Try
 object Parser {
 
   sealed trait JsonValue {
+
     def asString: Option[String] = this match {
       case JsonValue.Str(v) => Some(v)
       case _                => None
@@ -25,6 +26,7 @@ object Parser {
       case JsonValue.Str(v)              => v.trim.toLongOption
       case _                             => None
     }
+
   }
 
   object JsonValue {
@@ -260,11 +262,11 @@ object Parser {
         Left("Unexpected end of JSON input")
       } else {
         input.charAt(pos) match {
-          case '"'           => parseString().map(JsonValue.Str.apply)
-          case 't'           => expectLiteral("true", JsonValue.Bool(true))
-          case 'f'           => expectLiteral("false", JsonValue.Bool(false))
-          case 'n'           => expectLiteral("null", JsonValue.Null)
-          case '{' | '['     => Left("Nested objects and arrays are not supported in flat JSON")
+          case '"'       => parseString().map(JsonValue.Str.apply)
+          case 't'       => expectLiteral("true", JsonValue.Bool(true))
+          case 'f'       => expectLiteral("false", JsonValue.Bool(false))
+          case 'n'       => expectLiteral("null", JsonValue.Null)
+          case '{' | '[' => Left("Nested objects and arrays are not supported in flat JSON")
           case '-' | '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' =>
             parseNumber().map(JsonValue.Num.apply)
           case other =>

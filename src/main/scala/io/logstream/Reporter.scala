@@ -39,7 +39,9 @@ object Reporter {
     if (report.windows.isEmpty) {
       sb.append("_No valid log events fell into any window._\n\n")
     } else {
-      sb.append("| Window Start | Requests | Errors | Error Rate | p50 (ms) | p95 (ms) | p99 (ms) |\n")
+      sb.append(
+        "| Window Start | Requests | Errors | Error Rate | p50 (ms) | p95 (ms) | p99 (ms) |\n"
+      )
       sb.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n")
       report.windows.foreach { w =>
         val errPct = f"${w.errorRate * 100.0}%.1f%%"
@@ -58,7 +60,9 @@ object Reporter {
     if (report.anomalies.isEmpty) {
       sb.append("No anomalies detected.\n")
     } else {
-      sb.append("| Window Start | Kind | Severity | Metric | Observed | Baseline | Score | Details |\n")
+      sb.append(
+        "| Window Start | Kind | Severity | Metric | Observed | Baseline | Score | Details |\n"
+      )
       sb.append("| --- | --- | --- | --- | ---: | ---: | ---: | --- |\n")
       report.anomalies.foreach { a =>
         val start = formatTimestampIso(a.windowStartMs)
@@ -81,15 +85,15 @@ object Reporter {
   def escapeJson(value: String): String = {
     val sb = new StringBuilder(value.length + 8)
     value.foreach {
-      case '"'          => sb.append("\\\"")
-      case '\\'         => sb.append("\\\\")
-      case '\b'         => sb.append("\\b")
-      case '\f'         => sb.append("\\f")
-      case '\n'         => sb.append("\\n")
-      case '\r'         => sb.append("\\r")
-      case '\t'         => sb.append("\\t")
+      case '"'           => sb.append("\\\"")
+      case '\\'          => sb.append("\\\\")
+      case '\b'          => sb.append("\\b")
+      case '\f'          => sb.append("\\f")
+      case '\n'          => sb.append("\\n")
+      case '\r'          => sb.append("\\r")
+      case '\t'          => sb.append("\\t")
       case ch if ch < 32 => sb.append(f"\\u${ch.toInt}%04x")
-      case ch           => sb.append(ch)
+      case ch            => sb.append(ch)
     }
     sb.toString()
   }
@@ -106,11 +110,27 @@ object Reporter {
       }
       .mkString("[", ", ", "]")
 
-    s"""{"windowStart": "${escapeJson(formatTimestampIso(w.windowStartMs))}", "windowEnd": "${escapeJson(formatTimestampIso(w.windowEndMs))}", "requestCount": ${w.requestCount}, "errorCount": ${w.errorCount}, "clientErrorCount": ${w.clientErrorCount}, "errorRate": ${formatDouble(w.errorRate)}, "bytesTotal": ${w.bytesTotal}, "latency": $latencyJson, "topPaths": $pathsJson}"""
+    s"""{"windowStart": "${escapeJson(
+        formatTimestampIso(w.windowStartMs)
+      )}", "windowEnd": "${escapeJson(
+        formatTimestampIso(w.windowEndMs)
+      )}", "requestCount": ${w.requestCount}, "errorCount": ${w.errorCount}, "clientErrorCount": ${w.clientErrorCount}, "errorRate": ${formatDouble(
+        w.errorRate
+      )}, "bytesTotal": ${w.bytesTotal}, "latency": $latencyJson, "topPaths": $pathsJson}"""
   }
 
   private def renderAnomalyJson(a: Anomaly): String =
-    s"""{"windowStart": "${escapeJson(formatTimestampIso(a.windowStartMs))}", "windowEnd": "${escapeJson(formatTimestampIso(a.windowEndMs))}", "kind": "${a.kind}", "severity": "${a.severity}", "metric": "${escapeJson(a.metric)}", "observed": ${formatDouble(a.observed)}, "baseline": ${formatDouble(a.baseline)}, "score": ${formatDouble(a.score)}, "threshold": ${formatDouble(a.threshold)}, "description": "${escapeJson(a.description)}"}"""
+    s"""{"windowStart": "${escapeJson(
+        formatTimestampIso(a.windowStartMs)
+      )}", "windowEnd": "${escapeJson(
+        formatTimestampIso(a.windowEndMs)
+      )}", "kind": "${a.kind}", "severity": "${a.severity}", "metric": "${escapeJson(
+        a.metric
+      )}", "observed": ${formatDouble(a.observed)}, "baseline": ${formatDouble(
+        a.baseline
+      )}, "score": ${formatDouble(a.score)}, "threshold": ${formatDouble(
+        a.threshold
+      )}, "description": "${escapeJson(a.description)}"}"""
 
   private def formatDouble(value: Double): String =
     if (value.isNaN || value.isInfinite) "0.0"

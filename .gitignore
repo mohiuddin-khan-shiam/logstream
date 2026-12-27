@@ -1,0 +1,13 @@
+target/
+project/target/
+project/project/
+.bloop/
+.metals/
+.bsp/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+!examples/access.log

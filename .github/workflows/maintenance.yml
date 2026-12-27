@@ -1,0 +1,24 @@
+name: Maintenance Check
+
+on:
+  schedule:
+    - cron: "23 5 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: sbt/setup-sbt@v1
+      - name: Verify formatting and tests
+        run: sbt --batch scalafmtCheckAll test
+      - name: Validate sample access log report generation
+        run: sbt --batch "run --input examples/access.log --window-sec 60 --format markdown" > /dev/null

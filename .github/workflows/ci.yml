@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: sbt/setup-sbt@v1
+      - name: Check formatting and run MUnit test suite
+        run: sbt --batch scalafmtCheckAll test
+      - name: Smoke-test CLI on example log
+        run: sbt --batch "run --input examples/access.log --window-sec 60 --format json" > /dev/null

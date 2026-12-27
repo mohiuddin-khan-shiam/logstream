@@ -1,0 +1,25 @@
+name: Bug Report
+description: Report a parsing, windowing, anomaly-detection, or CLI defect
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Description
+      description: Clear summary of the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction
+      description: Sample log line(s) and CLI flags or Scala snippet.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "JDK 21, Scala 3.4.2, sbt 1.10.2, OS"
+    validations:
+      required: false

@@ -19,7 +19,14 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: sbt/setup-sbt@v1
-      - name: Check formatting and run MUnit test suite
-        run: sbt --batch scalafmtCheckAll test
+      - name: Run MUnit test suite
+        run: sbt --batch test
       - name: Smoke-test CLI on example log
         run: sbt --batch "run --input examples/access.log --window-sec 60 --format json" > /dev/null
+      - name: Check formatting (show diff on failure)
+        run: |
+          if ! sbt --batch scalafmtCheckAll; then
+            sbt --batch scalafmtAll
+            git diff
+            exit 1
+          fi

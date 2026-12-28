@@ -14,7 +14,7 @@ lazy val root = (project in file("."))
       "-Wunused:imports"
     ),
     libraryDependencies ++= Seq(
-      "org.scalameta" %% "munit" % "1.0.0" % Test
+      "org.scalameta" %% "munit" % "1.3.7" % Test
     ),
     testFrameworks += new TestFramework("munit.Framework"),
     Compile / mainClass := Some("io.logstream.Main")
